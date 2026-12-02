@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="stylesheet" href="./style/style.css">
+  <title>Đăng sản phẩm mới — Linh Lan Decor</title>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">LL</div>
+        <div>
+          <h1>Thêm sản phẩm mới</h1>
+          <span>Linh Lan Decor — Giao diện đăng nhanh theo luồng chuẩn SEO</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="btn-fill-sample">Điền dữ liệu mẫu</button>
+        <button type="button" class="btn btn-sm" id="btn-reset-form">Làm mới</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BƯỚC 1: TIÊU ĐỀ SP (TỐI ƯU SEARCH GOOGLE) -->
+    <section class="card" id="sec-title">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <div class="step-num">1</div>
+          <div>
+            <h2>Tiêu đề SP (tối ưu search Google)</h2>
+            <div class="card-subtitle">Tự động ánh xạ sang thẻ &lt;title&gt;, &lt;h1&gt; và &lt;h2&gt; khi đăng</div>
+          </div>
+        </div>
+        <span class="tag-pill green">SEO Google</span>
+      </div>
+      <div class="card-body">
+        <div class="field">
+          <label class="field-label" for="main-title">
+            <span>Tiêu đề chính</span>
+            <span class="tag-pill">&lt;title&gt; trang SP</span>
+          </label>
+          <input type="text" id="main-title" placeholder="VD: Bộ Bàn Ghế Ăn Gỗ Sồi Hiện Đại 6 Ghế — Linh Lan Decor" />
+          <div class="hint">Hiển thị trên tab trình duyệt, kết quả tìm kiếm Google và làm tên sản phẩm chính.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="sub-title-1">
+              <span>Tiêu đề phụ 1</span>
+              <span class="tag-pill">&lt;h1&gt; đầu body</span>
+            </label>
+            <input type="text" id="sub-title-1" placeholder="VD: Bộ Bàn Ghế Ăn Gỗ Sồi Tự Nhiên 6 Ghế Cao Cấp" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="sub-title-2">
+              <span>Tiêu đề phụ 2</span>
+              <span class="tag-pill">&lt;h2&gt; dưới h1</span>
+            </label>
+            <input type="text" id="sub-title-2" placeholder="VD: Thiết kế tối giản, bền đẹp, giao hàng tận nơi toàn quốc" />
+          </div>
+        </div>
+
+        <div class="seo-preview" id="seo-preview">
+          <div class="seo-preview-label">Xem trước liên kết thẻ SEO sau khi đăng</div>
+          <div class="seo-google-title" id="preview-google-title">Tiêu đề chính của sản phẩm sẽ hiển thị tại đây</div>
+          <div class="seo-google-url" id="preview-google-url">https://linhlandecor.com/san-pham/ten-san-pham/</div>
+          <div class="seo-headings-map">
+            <span><strong>&lt;h1&gt;:</strong> <em id="preview-h1">(Chưa nhập tiêu đề phụ 1)</em></span>
+            <span><strong>&lt;h2&gt;:</strong> <em id="preview-h2">(Chưa nhập tiêu đề phụ 2)</em></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 2: MÔ TẢ SẢN PHẨM -->
+    <section class="card" id="sec-description">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <div class="step-num">2</div>
+          <div>
+            <h2>Mô tả sản phẩm</h2>
+            <div class="card-subtitle">Viết văn bản thuần, chèn ảnh vào bất kỳ vị trí nào (kể cả giữa đoạn chữ) &amp; gắn link</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="editor-shell">
+          <div class="editor-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-soft" id="btn-insert-img-file">Chèn hình từ máy</button>
+              <button type="button" class="btn btn-sm" id="btn-insert-img-url">Chèn hình bằng URL</button>
+              <button type="button" class="btn btn-sm" id="btn-insert-link">Gắn liên kết (&lt;a&gt;)</button>
+              <input type="file" id="hidden-file-input" accept="image/*" hidden />
+            </div>
+            <span class="hint" style="margin:0;">Mẹo: Đặt con trỏ vào giữa đoạn chữ rồi bấm chèn hình, hoặc <strong>bôi đen chữ</strong> để dán link nhanh.</span>
+          </div>
+
+          <div
+            id="desc-editor"
+            class="editor-area"
+            contenteditable="true"
+            data-placeholder="Nhập nội dung mô tả sản phẩm tại đây... Bạn có thể đặt con trỏ vào bất cứ chỗ nào (kể cả giữa đoạn chữ) để chèn hình, hoặc bôi đen chữ để dán liên kết."
+          ></div>
+        </div>
+
+        <!-- Cuối phần mô tả mỗi SP -->
+        <div class="footer-defaults-box">
+          <div class="footer-defaults-head">
+            <h3>
+              Cuối phần mô tả mỗi SP
+              <span class="tag-pill green">Tự động gắn sẵn</span>
+            </h3>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:12.5px; cursor:pointer;">
+                <input type="checkbox" id="include-default-footer" checked />
+                Đính kèm vào bài đăng
+              </label>
+              <button type="button" class="btn btn-sm" id="btn-toggle-edit-defaults">Sửa giá trị mặc định</button>
+            </div>
+          </div>
+
+          <div class="default-readonly-grid">
+            <div class="default-item">
+              <div class="default-item-label">
+                <span>Địa chỉ (mặc định)</span>
+                <span class="tag-pill">Không cần nhập lại</span>
+              </div>
+              <div class="default-item-value" id="display-default-address"></div>
+            </div>
+            <div class="default-item">
+              <div class="default-item-label">
+                <span>Thông tin liên hệ (mặc định)</span>
+                <span class="tag-pill">Không cần nhập lại</span>
+              </div>
+              <div class="default-item-value" id="display-default-contact"></div>
+            </div>
+          </div>
+
+          <div class="default-edit-area" id="default-edit-area">
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="input-default-address">Chỉnh sửa Địa chỉ mặc định</label>
+                <textarea id="input-default-address" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label class="field-label" for="input-default-contact">Chỉnh sửa Thông tin liên hệ mặc định</label>
+                <textarea id="input-default-contact" rows="2"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn btn-sm" id="btn-cancel-defaults">Đóng</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btn-save-defaults">Lưu làm mặc định</button>
+            </div>
+          </div>
+
+          <!-- Liên kết có liên quan cuối mô tả -->
+          <div class="related-links-wrap">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:13.5px;">Liên kết có liên quan (cuối mô tả)</strong>
+                <div class="hint" style="margin-top:2px;">Thêm nhanh các đường dẫn SP/bài viết liên quan (hoặc bôi đen chữ ở khung trên để gắn thẻ <code>&lt;a&gt;</code>).</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-soft" id="btn-add-related-link">+ Thêm liên kết</button>
+            </div>
+            <div id="related-links-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: PHÂN LOẠI (DANH MỤC) -->
+    <section class="card" id="sec-category">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <div class="step-num">3</div>
+          <div>
+            <h2>Phân loại</h2>
+            <div class="card-subtitle">Chọn danh mục sản phẩm (đồng bộ 41 danh mục của linhlandecor.com)</div>
+          </div>
+        </div>
+        <span class="tag-pill" id="cat-count-badge">Đã chọn: 0</span>
+      </div>
+      <div class="card-body">
+        <div class="cat-toolbar">
+          <input type="text" class="cat-search" id="cat-search" placeholder="Tìm nhanh danh mục... (VD: Bàn ăn, Cafe, Nhôm đúc, Sofa)" />
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); cursor:pointer;">
+            <input type="checkbox" id="auto-check-parent" checked />
+            Tự tích danh mục cha khi chọn danh mục con
+          </label>
+        </div>
+
+        <div class="selected-chips" id="selected-cat-chips"></div>
+        <div class="cat-tree" id="cat-tree"></div>
+      </div>
+    </section>
+
+    <!-- BƯỚC 4: GIÁ & PHÂN LOẠI GIÁ -->
+    <section class="card" id="sec-price">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <div class="step-num">4</div>
+          <div>
+            <h2>Giá</h2>
+            <div class="card-subtitle">Bỏ trống sẽ tự hiển thị "Liên hệ" — hoặc thêm nhiều phân loại giá (biến thể)</div>
+          </div>
+        </div>
+        <span class="tag-pill" id="product-type-badge">Loại: Sản phẩm đơn giản</span>
+      </div>
+      <div class="card-body">
+        <div id="simple-price-wrap">
+          <label class="field-label" for="simple-price">
+            <span>Giá sản phẩm (VNĐ)</span>
+            <span class="tag-pill amber">Bỏ trống → "Liên hệ"</span>
+          </label>
+          <div class="price-simple-box">
+            <div class="price-input-wrap">
+              <input type="text" inputmode="numeric" id="simple-price" placeholder="Để trống nếu muốn hiện Liên hệ" />
+              <span class="price-unit">₫</span>
+            </div>
+            <div class="price-display-badge contact" id="simple-price-preview">Hiển thị: Liên hệ</div>
+          </div>
+          <div class="hint">Chỉ cần nhập số nguyên (VD: <code>4500000</code>), hệ thống tự định dạng chuẩn WooCommerce.</div>
+        </div>
+
+        <div class="variants-section">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+              <strong style="font-size:14px;">Phân loại giá (Lẻ bàn, lẻ ghế, kích thước...)</strong>
+              <div class="hint" style="margin-top:2px;">Khi thêm phân loại, sản phẩm sẽ tự chuyển sang dạng <strong>Sản phẩm có biến thể</strong>.</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-soft" id="btn-add-variant">+ Thêm phân loại</button>
+          </div>
+
+          <div id="variant-group-name-wrap" style="display:none; margin-bottom:12px;">
+            <label class="field-label" for="variant-group-name">Tên nhóm thuộc tính biến thể</label>
+            <input type="text" id="variant-group-name" value="Phân loại" placeholder="VD: Phân loại, Kích thước, Tùy chọn mua..." style="max-width:320px;" />
+          </div>
+
+          <div id="variants-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BƯỚC 5: THANH ĐĂNG / LƯU NHÁP CỐ ĐỊNH -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div class="bottom-status">
+        <span class="status-dot"></span>
+        <span id="bottom-summary">Sẵn sàng kiểm tra &amp; xuất dữ liệu đăng sản phẩm</span>
+      </div>
+      <div class="bottom-actions">
+        <button type="button" class="btn" id="btn-save-draft">Lưu nháp</button>
+        <button type="button" class="btn btn-primary" id="btn-publish">Đăng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Link Popover (hiện khi bôi đen chữ trong mô tả) -->
+  <div class="selection-popover" id="selection-popover">
+    <input type="url" id="popover-link-url" placeholder="Dán liên kết (https://...)" />
+    <button type="button" class="pop-apply" id="popover-apply-link">Gắn link</button>
+    <button type="button" class="pop-remove" id="popover-unlink">Gỡ</button>
+  </div>
+
+  <!-- Modal Chèn Link thủ công -->
+  <div class="modal-backdrop" id="link-modal">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3>Gắn liên kết (&lt;a&gt;)</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('link-modal')">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="modal-link-text">Chữ hiển thị</label>
+          <input type="text" id="modal-link-text" placeholder="VD: Xem thêm các mẫu bàn ăn gỗ sồi" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="modal-link-url">Đường dẫn (URL)</label>
+          <input type="url" id="modal-link-url" placeholder="https://linhlandecor.com/..." />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('link-modal')">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-insert-link">Chèn liên kết</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Chèn Hình bằng URL -->
+  <div class="modal-backdrop" id="img-url-modal">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3>Chèn hình ảnh bằng URL</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('img-url-modal')">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="modal-img-url">Đường dẫn ảnh (URL)</label>
+          <input type="url" id="modal-img-url" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label class="field-label" for="modal-img-alt">Chú thích / Alt ảnh (tối ưu SEO)</label>
+          <input type="text" id="modal-img-alt" placeholder="VD: Mặt bàn gỗ sồi phủ sơn bóng chống thấm" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" onclick="closeModal('img-url-modal')">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-insert-img-url">Chèn vào vị trí con trỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Xem trước & Xuất dữ liệu (Đăng / Lưu nháp) -->
+  <div class="modal-backdrop" id="preview-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="preview-modal-title">Xem trước sản phẩm</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('preview-modal')">Đóng</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-tab="visual">Xem trước trang SP</button>
+        <button type="button" class="modal-tab" data-tab="html">Mã HTML (H1/H2 + Mô tả)</button>
+        <button type="button" class="modal-tab" data-tab="json">Dữ liệu WooCommerce (JSON)</button>
+      </div>
+      <div class="modal-body">
+        <div id="tab-visual"></div>
+        <div id="tab-html" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="hint" style="margin:0;">Dán trực tiếp vào tab <strong>Văn bản</strong> của WooCommerce Classic Editor.</span>
+            <button type="button" class="btn btn-sm btn-soft" id="btn-copy-html">Sao chép HTML</button>
+          </div>
+          <pre class="code-box" id="output-html"></pre>
+        </div>
+        <div id="tab-json" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="hint" style="margin:0;">Cấu trúc dữ liệu chuẩn hóa để kiểm tra hoặc đẩy sang WordPress/WooCommerce.</span>
+            <button type="button" class="btn btn-sm btn-soft" id="btn-copy-json">Sao chép JSON</button>
+          </div>
+          <pre class="code-box" id="output-json"></pre>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" onclick="closeModal('preview-modal')">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU DANH MỤC (41 danh mục từ AGENT_ADD_PRODUCT_GUIDE.md)
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        name: 'Bàn Ghế Ăn',
+        children: [
+          { name: 'Bàn Ăn' },
+          { name: 'Bàn Ghế Ăn Bằng Gỗ' },
+          { name: 'Bàn Ghế Ăn Hiện Đại' },
+          { name: 'Bàn Ghế Ăn Tân Cổ Điển' },
+          {
+            name: 'Ghế Ăn Các Loại',
+            children: [
+              { name: 'Ghế ăn bằng gỗ' },
+              { name: 'Ghế ăn nhập khẩu' },
+              { name: 'Ghế ăn tân cổ điển' }
+            ]
+          }
+        ]
+      },
+      {
+        name: 'Bàn Ghế Cafe',
+        children: [
+          { name: 'Bàn Cafe Decor' },
+          { name: 'Bàn Ghế Cafe Ngoài Trời' },
+          { name: 'Bàn ghế cafe nhập khẩu' },
+          { name: 'Bàn Ghế Gỗ Cafe' },
+          { name: 'Bàn Ghế Nhựa Cafe' },
+          { name: 'Bàn Ghế Sắt Cafe' },
+          { name: 'Chân Bàn Cafe' },
+          { name: 'Ghế Bar' }
+        ]
+      },
+      { name: 'Bàn Ghế Học Sinh' },
+      {
+        name: 'Bàn Ghế Mây Nhựa',
+        children: [
+          { name: 'Ghế Mây Nhựa' },
+          { name: 'Ghế Quầy Bar Mây Nhựa' },
+          { name: 'Ghế Tắm Nắng, Giường Tắm Nắng Hồ Bơi' },
+          { name: 'Sofa Mây Nhựa Ngoài Trời' },
+          { name: 'Xích Đu Mây Nhựa' }
+        ]
+      },
+      {
+        name: 'Bàn Ghế Sân Vườn',
+        children: [
+          {
+            name: 'Bàn Ghế Nhôm Đúc',
+            children: [
+              { name: 'Bàn Nhôm Đúc' },
+              { name: 'Ghế Nhôm Đúc' }
+            ]
+          },
+          { name: 'Bàn ghế Polywood' },
+          { name: 'Ô Dù' },
+          { name: 'Xích Đu' }
+        ]
+      },
+      {
+        name: 'BÀN GHẾ SOFA',
+        children: [
+          { name: 'Bàn Trà, Bàn Sofa' },
+          { name: 'Sofa Cao Cấp' }
+        ]
+      },
+      { name: 'Ghế Văn Phòng' },
+      { name: 'Kệ Xoay Đa Năng' },
+      { name: 'Nhà Lắp Ghép' },
+      {
+        name: 'Nội Thất Cao Cấp',
+        children: [
+          { name: 'Ghế Thư Giãn' }
+        ]
+      },
+      { name: 'Thác Nước Phong Thủy Tiểu Cảnh' }
+    ];
+
+    const STORAGE_KEY_DEFAULTS = 'linhlan_decor_footer_defaults_v1';
+    const INITIAL_DEFAULTS = {
+      address: 'Showroom Nội Thất Linh Lan Decor (Bạn bấm "Sửa giá trị mặc định" để cập nhật địa chỉ chính xác)',
+      contact: 'Hotline / Zalo: 09xx.xxx.xxx — Website: linhlandecor.com'
+    };
+
+    // =========================================================================
+    // 2. TIỆN ÍCH CHUNG
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-') || 'ten-san-pham';
+    }
+
+    function parseDigits(val) {
+      return String(val || '').replace(/[^\d]/g, '');
+    }
+
+    function formatVnd(digits) {
+      if (!digits) return 'Liên hệ';
+      return Number(digits).toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.remove('open');
+      });
+    });
+
+    // =========================================================================
+    // 3. BƯỚC 1: TIÊU ĐỀ & XEM TRƯỚC SEO
+    // =========================================================================
+    const mainTitleEl = document.getElementById('main-title');
+    const subTitle1El = document.getElementById('sub-title-1');
+    const subTitle2El = document.getElementById('sub-title-2');
+
+    function updateSeoPreview() {
+      const t = mainTitleEl.value.trim();
+      const h1 = subTitle1El.value.trim();
+      const h2 = subTitle2El.value.trim();
+
+      document.getElementById('preview-google-title').textContent =
+        t || 'Tiêu đề chính của sản phẩm sẽ hiển thị tại đây';
+      document.getElementById('preview-google-url').textContent =
+        `https://linhlandecor.com/san-pham/${slugify(t)}/`;
+      document.getElementById('preview-h1').textContent =
+        h1 || '(Chưa nhập tiêu đề phụ 1)';
+      document.getElementById('preview-h2').textContent =
+        h2 || '(Chưa nhập tiêu đề phụ 2)';
+    }
+
+    [mainTitleEl, subTitle1El, subTitle2El].forEach(el =>
+      el.addEventListener('input', updateSeoPreview)
+    );
+
+    // =========================================================================
+    // 4. BƯỚC 2: TRÌNH SOẠN THẢO MÔ TẢ (CHÈN ẢNH GIỮA ĐOẠN CHỮ + BÔI ĐEN DÁN LINK)
+    // =========================================================================
+    const editor = document.getElementById('desc-editor');
+    const popover = document.getElementById('selection-popover');
+    const popoverUrl = document.getElementById('popover-link-url');
+    let savedRange = null;
+
+    function saveSelection() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      if (editor.contains(range.commonAncestorContainer)) {
+        savedRange = range.cloneRange();
+      }
+    }
+
+    function restoreSelection() {
+      if (!savedRange) {
+        editor.focus();
+        const range = document.createRange();
+        range.selectNodeContents(editor);
+        range.collapse(false);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return range;
+      }
+      editor.focus();
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedRange);
+      return savedRange;
+    }
+
+    // Tạo khối hình ảnh có thể chèn ngay tại vị trí con trỏ (kể cả giữa đoạn chữ)
+    function createImageFigure(src, altText = '') {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'editor-img-block';
+      wrapper.contentEditable = 'false';
+      wrapper.dataset.imgSrc = src;
+
+      wrapper.innerHTML = `
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" />
+        <div class="editor-img-bar">
+          <input type="text" class="editor-img-caption" value="${escapeHtml(altText)}" placeholder="Nhập chú thích / alt ảnh (tùy chọn)..." />
+          <button type="button" class="btn btn-sm btn-danger-ghost btn-remove-img">Xóa ảnh</button>
+        </div>
+      `;
+
+      wrapper.querySelector('.editor-img-caption').addEventListener('input', (e) => {
+        wrapper.querySelector('img').alt = e.target.value;
+      });
+
+      wrapper.querySelector('.btn-remove-img').addEventListener('click', () => {
+        wrapper.remove();
+        showToast('Đã xóa hình khỏi mô tả');
+      });
+
+      return wrapper;
+    }
+
+    function insertImageAtCursor(src, altText = '') {
+      const range = restoreSelection();
+      const imgBlock = createImageFigure(src, altText);
+
+      // Nếu đang đứng giữa một đoạn chữ, tách đoạn tại con trỏ để chèn ảnh xen giữa mượt mà
+      range.deleteContents();
+
+      // Tạo đoạn trống phía sau để người dùng tiếp tục gõ ngay dưới ảnh
+      const afterP = document.createElement('p');
+      afterP.innerHTML = '<br>';
+
+      range.insertNode(afterP);
+      range.insertNode(imgBlock);
+
+      // Đặt con trỏ vào đoạn mới dưới ảnh
+      const newRange = document.createRange();
+      newRange.setStart(afterP, 0);
+      newRange.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      savedRange = newRange.cloneRange();
+
+      showToast('Đã chèn hình tại vị trí con trỏ');
+    }
+
+    // Chèn hình từ file máy tính
+    const hiddenFileInput = document.getElementById('hidden-file-input');
+    document.getElementById('btn-insert-img-file').addEventListener('click', () => {
+      saveSelection();
+      hiddenFileInput.value = '';
+      hiddenFileInput.click();
+    });
+
+    hiddenFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const defaultAlt = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+        insertImageAtCursor(reader.result, defaultAlt);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Chèn hình bằng URL
+    document.getElementById('btn-insert-img-url').addEventListener('click', () => {
+      saveSelection();
+      document.getElementById('modal-img-url').value = '';
+      document.getElementById('modal-img-alt').value = '';
+      openModal('img-url-modal');
+      setTimeout(() => document.getElementById('modal-img-url').focus(), 50);
+    });
+
+    document.getElementById('btn-confirm-insert-img-url').addEventListener('click', () => {
+      const url = document.getElementById('modal-img-url').value.trim();
+      const alt = document.getElementById('modal-img-alt').value.trim();
+      if (!url) {
+        showToast('Vui lòng nhập đường dẫn hình ảnh');
+        return;
+      }
+      closeModal('img-url-modal');
+      insertImageAtCursor(url, alt);
+    });
+
+    // Chèn link qua nút trên thanh công cụ
+    document.getElementById('btn-insert-link').addEventListener('click', () => {
+      saveSelection();
+      const selectedText = savedRange ? savedRange.toString().trim() : '';
+      document.getElementById('modal-link-text').value = selectedText;
+      document.getElementById('modal-link-url').value = '';
+      openModal('link-modal');
+      setTimeout(() => {
+        if (selectedText) {
+          document.getElementById('modal-link-url').focus();
+        } else {
+          document.getElementById('modal-link-text').focus();
+        }
+      }, 50);
+    });
+
+    document.getElementById('btn-confirm-insert-link').addEventListener('click', () => {
+      const text = document.getElementById('modal-link-text').value.trim();
+      let url = document.getElementById('modal-link-url').value.trim();
+      if (!url) {
+        showToast('Vui lòng nhập URL liên kết');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url) && !url.startsWith('/')) {
+        url = 'https://' + url;
+      }
+      closeModal('link-modal');
+      const range = restoreSelection();
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = text || url;
+
+      range.deleteContents();
+      range.insertNode(a);
+
+      // Đặt con trỏ sau thẻ a
+      const space = document.createTextNode(' ');
+      a.after(space);
+      const newRange = document.createRange();
+      newRange.setStartAfter(space);
+      newRange.collapse(true);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+      savedRange = newRange.cloneRange();
+      showToast('Đã gắn liên kết');
+    });
+
+    // Thanh nổi dán link khi bôi đen chữ trong mô tả
+    function hidePopover() {
+      popover.classList.remove('open');
+    }
+
+    function checkSelectionForPopover() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        hidePopover();
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      if (!editor.contains(range.commonAncestorContainer)) {
+        hidePopover();
+        return;
+      }
+      const text = sel.toString().trim();
+      if (!text) {
+        hidePopover();
+        return;
+      }
+
+      savedRange = range.cloneRange();
+      const rect = range.getBoundingClientRect();
+
+      // Kiểm tra xem vùng chọn có đang nằm trong thẻ <a> không
+      let parentA = range.commonAncestorContainer;
+      if (parentA.nodeType === 3) parentA = parentA.parentElement;
+      const existingLink = parentA ? parentA.closest('a') : null;
+      popoverUrl.value = existingLink ? existingLink.getAttribute('href') : '';
+
+      popover.classList.add('open');
+      const popWidth = popover.offsetWidth || Math.min(340, window.innerWidth - 24);
+      const popHeight = popover.offsetHeight || 48;
+      let left = rect.left + rect.width / 2 - popWidth / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - popWidth - 12));
+      let top = rect.top - popHeight - 10;
+      if (top < 64) top = rect.bottom + 10;
+      if (top + popHeight > window.innerHeight - 12) {
+        top = Math.max(64, window.innerHeight - popHeight - 16);
+      }
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+    }
+
+    let selTimer = null;
+    editor.addEventListener('mouseup', () => setTimeout(checkSelectionForPopover, 10));
+    editor.addEventListener('touchend', () => setTimeout(checkSelectionForPopover, 80));
+    editor.addEventListener('keyup', (e) => {
+      saveSelection();
+      if (e.shiftKey) checkSelectionForPopover();
+    });
+    editor.addEventListener('click', saveSelection);
+
+    document.addEventListener('selectionchange', () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+        const range = sel.getRangeAt(0);
+        if (editor.contains(range.commonAncestorContainer)) {
+          checkSelectionForPopover();
+        }
+      }, 150);
+    });
+
+    function handleOutsideDismiss(e) {
+      if (!popover.contains(e.target) && !editor.contains(e.target)) {
+        hidePopover();
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideDismiss);
+    document.addEventListener('touchstart', handleOutsideDismiss, { passive: true });
+
+    document.getElementById('popover-apply-link').addEventListener('click', () => {
+      let url = popoverUrl.value.trim();
+      if (!url) {
+        showToast('Hãy dán đường dẫn trước khi gắn');
+        return;
+      }
+      if (!/^https?:\/\//i.test(url) && !url.startsWith('/')) {
+        url = 'https://' + url;
+      }
+      restoreSelection();
+      document.execCommand('createLink', false, url);
+      // Thêm target _blank cho link vừa tạo
+      editor.querySelectorAll('a').forEach(a => {
+        if (!a.getAttribute('target')) {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+      hidePopover();
+      showToast('Đã gắn liên kết vào chữ bôi đen');
+    });
+
+    document.getElementById('popover-unlink').addEventListener('click', () => {
+      restoreSelection();
+      document.execCommand('unlink', false, null);
+      hidePopover();
+      showToast('Đã gỡ liên kết');
+    });
+
+    // Dán văn bản thuần sạch khi người dùng paste từ Word/Web
+    editor.addEventListener('paste', (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (items) {
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            e.preventDefault();
+            const file = item.getAsFile();
+            const reader = new FileReader();
+            reader.onload = () => insertImageAtCursor(reader.result, '');
+            reader.readAsDataURL(file);
+            return;
+          }
+        }
+      }
+      e.preventDefault();
+      const plain = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, plain);
+    });
+
+    // =========================================================================
+    // 5. ĐỊA CHỈ & THÔNG TIN LIÊN HỆ MẶC ĐỊNH + LIÊN KẾT LIÊN QUAN CUỐI MÔ TẢ
+    // =========================================================================
+    function loadDefaults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DEFAULTS);
+        if (raw) return { ...INITIAL_DEFAULTS, ...JSON.parse(raw) };
+      } catch {}
+      return { ...INITIAL_DEFAULTS };
+    }
+
+    let footerDefaults = loadDefaults();
+
+    function renderFooterDefaults() {
+      document.getElementById('display-default-address').textContent = footerDefaults.address;
+      document.getElementById('display-default-contact').textContent = footerDefaults.contact;
+      document.getElementById('input-default-address').value = footerDefaults.address;
+      document.getElementById('input-default-contact').value = footerDefaults.contact;
+    }
+
+    document.getElementById('btn-toggle-edit-defaults').addEventListener('click', () => {
+      document.getElementById('default-edit-area').classList.toggle('open');
+    });
+
+    document.getElementById('btn-cancel-defaults').addEventListener('click', () => {
+      renderFooterDefaults();
+      document.getElementById('default-edit-area').classList.remove('open');
+    });
+
+    document.getElementById('btn-save-defaults').addEventListener('click', () => {
+      footerDefaults = {
+        address: document.getElementById('input-default-address').value.trim() || INITIAL_DEFAULTS.address,
+        contact: document.getElementById('input-default-contact').value.trim() || INITIAL_DEFAULTS.contact
+      };
+      localStorage.setItem(STORAGE_KEY_DEFAULTS, JSON.stringify(footerDefaults));
+      renderFooterDefaults();
+      document.getElementById('default-edit-area').classList.remove('open');
+      showToast('Đã lưu Địa chỉ & Liên hệ mặc định');
+    });
+
+    // Danh sách liên kết có liên quan cuối mô tả
+    const relatedLinksList = document.getElementById('related-links-list');
+
+    function addRelatedLinkRow(label = '', url = '') {
+      const row = document.createElement('div');
+      row.className = 'related-link-row';
+      row.innerHTML = `
+        <input type="text" class="rel-label" placeholder="Tên liên kết (VD: Xem thêm Bàn ăn hiện đại)" value="${escapeHtml(label)}" />
+        <input type="url" class="rel-url" placeholder="https://linhlandecor.com/..." value="${escapeHtml(url)}" />
+        <button type="button" class="btn btn-sm btn-danger-ghost">Xóa</button>
+      `;
+      row.querySelector('button').addEventListener('click', () => row.remove());
+      relatedLinksList.appendChild(row);
+    }
+
+    document.getElementById('btn-add-related-link').addEventListener('click', () => {
+      addRelatedLinkRow();
+    });
+
+    // =========================================================================
+    // 6. BƯỚC 3: PHÂN LOẠI (41 DANH MỤC)
+    // =========================================================================
+    const catTreeEl = document.getElementById('cat-tree');
+    const selectedChipsEl = document.getElementById('selected-cat-chips');
+    const catCountBadge = document.getElementById('cat-count-badge');
+
+    function buildCategoryTree() {
+      catTreeEl.innerHTML = '';
+
+      function createItem(node, level, parents) {
+        const label = document.createElement('label');
+        label.className = `cat-item level-${level}`;
+        label.dataset.name = node.name.toLowerCase();
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox';
+        chk.value = node.name;
+        chk.dataset.parents = JSON.stringify(parents);
+
+        chk.addEventListener('change', () => {
+          if (chk.checked && document.getElementById('auto-check-parent').checked) {
+            parents.forEach(pName => {
+              const pChk = catTreeEl.querySelector(`input[value="${CSS.escape(pName)}"]`);
+              if (pChk) pChk.checked = true;
+            });
+          }
+          renderSelectedCategories();
+        });
+
+        label.appendChild(chk);
+        label.appendChild(document.createTextNode(node.name));
+        return label;
+      }
+
+      CATEGORIES.forEach(root => {
+        const group = document.createElement('div');
+        group.className = 'cat-group';
+        group.appendChild(createItem(root, 0, []));
+        if (root.children) {
+          root.children.forEach(child => {
+            group.appendChild(createItem(child, 1, [root.name]));
+            if (child.children) {
+              child.children.forEach(grand => {
+                group.appendChild(createItem(grand, 2, [root.name, child.name]));
+              });
+            }
+          });
+        }
+        catTreeEl.appendChild(group);
+      });
+    }
+
+    function getSelectedCategories() {
+      return Array.from(catTreeEl.querySelectorAll('input[type="checkbox"]:checked')).map(c => c.value);
+    }
+
+    function renderSelectedCategories() {
+      const selected = getSelectedCategories();
+      catCountBadge.textContent = `Đã chọn: ${selected.length}`;
+      selectedChipsEl.innerHTML = '';
+      selected.forEach(name => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.innerHTML = `${escapeHtml(name)} <button type="button" title="Bỏ chọn">&times;</button>`;
+        chip.querySelector('button').addEventListener('click', () => {
+          const chk = catTreeEl.querySelector(`input[value="${CSS.escape(name)}"]`);
+          if (chk) chk.checked = false;
+          renderSelectedCategories();
+        });
+        selectedChipsEl.appendChild(chip);
+      });
+    }
+
+    document.getElementById('cat-search').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      catTreeEl.querySelectorAll('.cat-item').forEach(item => {
+        const match = !q || item.dataset.name.includes(q);
+        item.classList.toggle('hidden', !match);
+      });
+    });
+
+    // =========================================================================
+    // 7. BƯỚC 4: GIÁ & PHÂN LOẠI GIÁ (BIẾN THỂ)
+    // =========================================================================
+    const simplePriceEl = document.getElementById('simple-price');
+    const simplePricePreview = document.getElementById('simple-price-preview');
+    const variantsListEl = document.getElementById('variants-list');
+    const variantGroupWrap = document.getElementById('variant-group-name-wrap');
+    const productTypeBadge = document.getElementById('product-type-badge');
+
+    function updateSimplePricePreview() {
+      const digits = parseDigits(simplePriceEl.value);
+      if (simplePriceEl.value !== digits) simplePriceEl.value = digits;
+      if (!digits) {
+        simplePricePreview.textContent = 'Hiển thị: Liên hệ';
+        simplePricePreview.classList.add('contact');
+      } else {
+        simplePricePreview.textContent = `Hiển thị: ${formatVnd(digits)}`;
+        simplePricePreview.classList.remove('contact');
+      }
+    }
+
+    simplePriceEl.addEventListener('input', updateSimplePricePreview);
+
+    function syncVariantMode() {
+      const count = variantsListEl.querySelectorAll('.variant-row').length;
+      const isVariable = count > 0;
+      variantGroupWrap.style.display = isVariable ? 'block' : 'none';
+      document.getElementById('simple-price-wrap').style.opacity = isVariable ? '0.55' : '1';
+      productTypeBadge.textContent = isVariable
+        ? `Loại: Có biến thể (${count} phân loại)`
+        : 'Loại: Sản phẩm đơn giản';
+      productTypeBadge.classList.toggle('green', isVariable);
+    }
+
+    function addVariantRow(name = '', price = '') {
+      const idx = variantsListEl.querySelectorAll('.variant-row').length + 1;
+      const row = document.createElement('div');
+      row.className = 'variant-row';
+      row.innerHTML = `
+        <div>
+          <input type="text" class="var-name" placeholder="Tên phân loại ${idx} (VD: Lẻ bàn, Lẻ ghế, Size 1m6...)" value="${escapeHtml(name)}" />
+        </div>
+        <div class="price-input-wrap" style="width:100%;">
+          <input type="text" inputmode="numeric" class="var-price" placeholder="Giá (bỏ trống = Liên hệ)" value="${escapeHtml(parseDigits(price))}" />
+          <span class="price-unit">₫</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger-ghost">Xóa</button>
+      `;
+
+      const priceInput = row.querySelector('.var-price');
+      priceInput.addEventListener('input', () => {
+        const d = parseDigits(priceInput.value);
+        if (priceInput.value !== d) priceInput.value = d;
+      });
+
+      row.querySelector('button').addEventListener('click', () => {
+        row.remove();
+        syncVariantMode();
+      });
+
+      variantsListEl.appendChild(row);
+      syncVariantMode();
+    }
+
+    document.getElementById('btn-add-variant').addEventListener('click', () => {
+      addVariantRow();
+    });
+
+    // =========================================================================
+    // 8. XUẤT HTML & JSON + XEM TRƯỚC KHI BẤM ĐĂNG / LƯU NHÁP
+    // =========================================================================
+    function extractCleanDescriptionHtml() {
+      const clone = editor.cloneNode(true);
+      clone.querySelectorAll('.editor-img-block').forEach(block => {
+        const img = block.querySelector('img');
+        const cap = block.querySelector('.editor-img-caption');
+        const src = img ? img.getAttribute('src') : '';
+        const alt = (cap ? cap.value : '').trim();
+
+        const figure = document.createElement('figure');
+        const cleanImg = document.createElement('img');
+        cleanImg.setAttribute('src', src);
+        cleanImg.setAttribute('alt', alt);
+        figure.appendChild(cleanImg);
+
+        if (alt) {
+          const figcaption = document.createElement('figcaption');
+          figcaption.textContent = alt;
+          figure.appendChild(figcaption);
+        }
+        block.replaceWith(figure);
+      });
+
+      return clone.innerHTML.trim();
+    }
+
+    function collectProductData(status) {
+      const mainTitle = mainTitleEl.value.trim();
+      const subTitle1 = subTitle1El.value.trim();
+      const subTitle2 = subTitle2El.value.trim();
+      const bodyHtml = extractCleanDescriptionHtml();
+      const includeFooter = document.getElementById('include-default-footer').checked;
+
+      const relatedLinks = Array.from(relatedLinksList.querySelectorAll('.related-link-row'))
+        .map(row => ({
+          label: row.querySelector('.rel-label').value.trim(),
+          url: row.querySelector('.rel-url').value.trim()
+        }))
+        .filter(item => item.url);
+
+      const variants = Array.from(variantsListEl.querySelectorAll('.variant-row'))
+        .map(row => {
+          const name = row.querySelector('.var-name').value.trim();
+          const digits = parseDigits(row.querySelector('.var-price').value);
+          return {
+            name,
+            regular_price_vnd: digits || null,
+            display_price: formatVnd(digits)
+          };
+        })
+        .filter(v => v.name || v.regular_price_vnd);
+
+      const isVariable = variants.length > 0;
+      const simpleDigits = parseDigits(simplePriceEl.value);
+
+      // Lắp ghép HTML chuẩn SEO: H1 + H2 ngay đầu body -> Mô tả -> Liên kết liên quan -> Địa chỉ & Liên hệ mặc định
+      const htmlParts = [];
+      if (subTitle1) htmlParts.push(`<h1>${escapeHtml(subTitle1)}</h1>`);
+      if (subTitle2) htmlParts.push(`<h2>${escapeHtml(subTitle2)}</h2>`);
+      if (bodyHtml) htmlParts.push(bodyHtml);
+
+      if (relatedLinks.length > 0) {
+        const liHtml = relatedLinks
+          .map(l => {
+            const href = /^https?:\/\//i.test(l.url) || l.url.startsWith('/') ? l.url : `https://${l.url}`;
+            return `  <li><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || l.url)}</a></li>`;
+          })
+          .join('\n');
+        htmlParts.push(`<div class="sp-related-links">\n  <p><strong>Liên kết liên quan:</strong></p>\n  <ul>\n${liHtml}\n  </ul>\n</div>`);
+      }
+
+      if (includeFooter) {
+        htmlParts.push(
+          `<div class="sp-footer-contact">\n` +
+          `  <p><strong>Địa chỉ:</strong> ${escapeHtml(footerDefaults.address).replace(/\n/g, '<br>')}</p>\n` +
+          `  <p><strong>Thông tin liên hệ:</strong> ${escapeHtml(footerDefaults.contact).replace(/\n/g, '<br>')}</p>\n` +
+          `</div>`
+        );
+      }
+
+      const fullHtml = htmlParts.join('\n\n');
+
+      return {
+        status, // 'draft' | 'publish'
+        page_title: mainTitle || '(Chưa nhập tiêu đề chính)',
+        slug: slugify(mainTitle),
+        seo_headings: {
+          h1: subTitle1 || null,
+          h2: subTitle2 || null
+        },
+        categories: getSelectedCategories(),
+        product_type: isVariable ? 'variable' : 'simple',
+        price: isVariable
+          ? {
+              attribute_name: document.getElementById('variant-group-name').value.trim() || 'Phân loại',
+              variations: variants
+            }
+          : {
+              regular_price_vnd: simpleDigits || null,
+              display_price: formatVnd(simpleDigits)
+            },
+        include_default_footer: includeFooter,
+        related_links: relatedLinks,
+        content_html: fullHtml
+      };
+    }
+
+    function openPreviewModal(status) {
+      const data = collectProductData(status);
+
+      document.getElementById('preview-modal-title').textContent =
+        status === 'publish'
+          ? 'Kiểm tra trước khi Đăng sản phẩm'
+          : 'Kiểm tra bản Lưu nháp';
+
+      // Tab 1: Visual preview
+      let priceHtml = '';
+      if (data.product_type === 'variable') {
+        const firstPrice = data.price.variations[0]?.display_price || 'Liên hệ';
+        const buttons = data.price.variations
+          .map((v, i) => `<button type="button" class="preview-var-btn ${i === 0 ? 'active' : ''}" data-price="${escapeHtml(v.display_price)}">${escapeHtml(v.name || 'Phân loại ' + (i + 1))}</button>`)
+          .join('');
+        priceHtml = `
+          <div class="preview-price" id="live-preview-price">${escapeHtml(firstPrice)}</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">${escapeHtml(data.price.attribute_name)}:</div>
+          <div class="preview-variants">${buttons}</div>
+        `;
+      } else {
+        priceHtml = `<div class="preview-price">${escapeHtml(data.price.display_price)}</div>`;
+      }
+
+      const catsHtml = data.categories.length
+        ? `<div style="margin-bottom:12px; display:flex; flex-wrap:wrap; gap:6px;">${data.categories.map(c => `<span class="tag-pill">${escapeHtml(c)}</span>`).join('')}</div>`
+        : `<div style="margin-bottom:12px; font-size:12.5px; color:var(--muted);">Chưa chọn danh mục</div>`;
+
+      document.getElementById('tab-visual').innerHTML = `
+        <div class="browser-bar">
+          <div class="browser-dots"><i></i><i></i><i></i></div>
+          <strong style="color:var(--text);">&lt;title&gt; ${escapeHtml(data.page_title)}</strong>
+        </div>
+        <div class="preview-page">
+          ${catsHtml}
+          ${priceHtml}
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+          <div class="preview-content">${data.content_html || '<p style="color:#94a3b8;">(Chưa có nội dung mô tả)</p>'}</div>
+        </div>
+      `;
+
+      // Tương tác chọn phân loại giá ngay trong bản xem trước
+      const varBtns = document.querySelectorAll('#tab-visual .preview-var-btn');
+      varBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          varBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const priceBox = document.getElementById('live-preview-price');
+          if (priceBox) priceBox.textContent = btn.dataset.price;
+        });
+      });
+
+      // Tab 2 & 3
+      document.getElementById('output-html').textContent = data.content_html;
+      document.getElementById('output-json').textContent = JSON.stringify(data, null, 2);
+
+      // Reset về tab Visual
+      switchModalTab('visual');
+      openModal('preview-modal');
+    }
+
+    function switchModalTab(tabName) {
+      document.querySelectorAll('.modal-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.getElementById('tab-visual').style.display = tabName === 'visual' ? 'block' : 'none';
+      document.getElementById('tab-html').style.display = tabName === 'html' ? 'block' : 'none';
+      document.getElementById('tab-json').style.display = tabName === 'json' ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.modal-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchModalTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-save-draft').addEventListener('click', () => openPreviewModal('draft'));
+    document.getElementById('btn-publish').addEventListener('click', () => openPreviewModal('publish'));
+
+    document.getElementById('btn-copy-html').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('output-html').textContent)
+        .then(() => showToast('Đã sao chép mã HTML'));
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById('output-json').textContent)
+        .then(() => showToast('Đã sao chép JSON WooCommerce'));
+    });
+
+    // =========================================================================
+    // 9. ĐIỀN DỮ LIỆU MẪU & LÀM MỚI
+    // =========================================================================
+    document.getElementById('btn-fill-sample').addEventListener('click', () => {
+      mainTitleEl.value = 'Bộ Bàn Ghế Ăn Gỗ Sồi Hiện Đại 6 Ghế — Linh Lan Decor';
+      subTitle1El.value = 'Bộ Bàn Ghế Ăn Gỗ Sồi Tự Nhiên 6 Ghế Cao Cấp';
+      subTitle2El.value = 'Thiết kế hiện đại, hoàn thiện tinh tế cho không gian phòng ăn ấm cúng';
+      updateSeoPreview();
+
+      editor.innerHTML = '';
+      const p1 = document.createElement('p');
+      p1.innerHTML = 'Bộ bàn ghế ăn gỗ sồi tự nhiên được gia công kỹ lưỡng, bề mặt phủ sơn bóng mờ chống thấm nước và dễ dàng vệ sinh hàng ngày.';
+      editor.appendChild(p1);
+
+      // Chèn ảnh SVG mẫu minh họa xen giữa 2 đoạn chữ
+      const sampleSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="680" height="280" viewBox="0 0 680 280">
+          <rect width="680" height="280" rx="12" fill="#eef4ff"/>
+          <rect x="190" y="90" width="300" height="22" rx="6" fill="#9a6b3e"/>
+          <rect x="215" y="112" width="16" height="90" rx="4" fill="#7c522c"/>
+          <rect x="449" y="112" width="16" height="90" rx="4" fill="#7c522c"/>
+          <text x="340" y="242" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#475569">Ảnh minh họa sản phẩm chèn giữa đoạn mô tả</text>
+        </svg>`
+      );
+      editor.appendChild(createImageFigure(sampleSvg, 'Bộ bàn ghế ăn gỗ sồi 6 ghế hiện đại'));
+
+      const p2 = document.createElement('p');
+      p2.innerHTML = 'Khách hàng có thể đặt mua nguyên bộ hoặc chọn lẻ bàn, lẻ ghế tùy theo diện tích phòng. Xem thêm <a href="https://linhlandecor.com/danh-muc-san-pham/ban-ghe-an/" target="_blank" rel="noopener noreferrer">các mẫu bàn ghế ăn đẹp khác</a> tại Linh Lan Decor.';
+      editor.appendChild(p2);
+
+      // Liên kết liên quan
+      relatedLinksList.innerHTML = '';
+      addRelatedLinkRow('Xem thêm: Bàn Ghế Ăn Hiện Đại', 'https://linhlandecor.com/danh-muc-san-pham/ban-ghe-an/');
+
+      // Chọn danh mục mẫu
+      catTreeEl.querySelectorAll('input[type="checkbox"]').forEach(c => (c.checked = false));
+      ['Bàn Ghế Ăn', 'Bàn Ghế Ăn Bằng Gỗ', 'Bàn Ghế Ăn Hiện Đại'].forEach(name => {
+        const chk = catTreeEl.querySelector(`input[value="${CSS.escape(name)}"]`);
+        if (chk) chk.checked = true;
+      });
+      renderSelectedCategories();
+
+      // Thêm phân loại giá mẫu
+      simplePriceEl.value = '';
+      updateSimplePricePreview();
+      variantsListEl.innerHTML = '';
+      document.getElementById('variant-group-name').value = 'Tùy chọn mua';
+      addVariantRow('Lẻ bàn (1m6 x 80cm)', '5500000');
+      addVariantRow('Lẻ ghế ăn gỗ sồi', '1250000');
+      addVariantRow('Trọn bộ 1 bàn + 6 ghế', '12500000');
+
+      showToast('Đã điền dữ liệu mẫu để bạn kiểm tra');
+    });
+
+    document.getElementById('btn-reset-form').addEventListener('click', () => {
+      mainTitleEl.value = '';
+      subTitle1El.value = '';
+      subTitle2El.value = '';
+      updateSeoPreview();
+      editor.innerHTML = '';
+      relatedLinksList.innerHTML = '';
+      catTreeEl.querySelectorAll('input[type="checkbox"]').forEach(c => (c.checked = false));
+      renderSelectedCategories();
+      simplePriceEl.value = '';
+      updateSimplePricePreview();
+      variantsListEl.innerHTML = '';
+      syncVariantMode();
+      showToast('Đã làm mới toàn bộ biểu mẫu');
+    });
+
+    // Khởi tạo
+    renderFooterDefaults();
+    buildCategoryTree();
+    updateSeoPreview();
+    updateSimplePricePreview();
+    syncVariantMode();
+  </script>
+</body>
+</html>
